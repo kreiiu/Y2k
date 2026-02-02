@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAMS QUEST 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            background-color: #2b0057;
+            background-image: linear-gradient(rgba(255, 0, 255, 0.1) 2px, transparent 2px),
+                              linear-gradient(90deg, rgba(255, 0, 255, 0.1) 2px, transparent 2px);
+            background-size: 40px 40px;
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #game-box {
+            background: #000;
+            border: 6px double #00ffff;
+            padding: 30px;
+            box-shadow: 10px 10px 0px #ff00ff;
+            max-width: 500px;
+            width: 85%;
+            position: relative;
+        }
+
+        h1 { font-size: 1rem; color: #ffff00; text-transform: uppercase; margin-bottom: 20px; }
+        p { font-size: 0.65rem; line-height: 1.8; color: #00ff00; }
+
+        .stat-row { display: flex; justify-content: space-between; margin: 10px 0; border-bottom: 2px solid #333; }
+        
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        
+        button {
+            font-family: 'Press Start 2P', cursive;
+            padding: 10px;
+            cursor: pointer;
+            border: 3px solid #fff;
+            background: #4b0082;
+            color: white;
+            font-size: 0.6rem;
+        }
+
+        button:hover { background: #ff00ff; border-color: #00ffff; }
+
+        .hidden { display: none; }
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        /* Floating Yams */
+        .yam-float { position: absolute; font-size: 30px; z-index: -1; animation: rise 5s infinite ease-in; opacity: 0.5; }
+        @keyframes rise { 0% { transform: translateY(100vh) rotate(0); } 100% { transform: translateY(-100vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="game-box">
+        <div id="screen-1">
+            <h1 class="blink">YAMS QUEST v2.0</h1>
+            <div style="font-size: 60px;">🍠</div>
+            <p>A JURI & YAMS PRODUCTION</p>
+            <button onclick="nextScreen(2)" style="width: 100%;">PRESS START</button>
+        </div>
+
+        <div id="screen-2" class="hidden">
+            <h1>PLAYER BIO</h1>
+            <div class="stat-row"><span>NAME:</span> <span>JURI</span></div>
+            <div class="stat-row"><span>RANK:</span> <span>BEST GIRL</span></div>
+            <div class="stat-row"><span>MOOD:</span> <span>🍠 HUNGRY</span></div>
+            <div class="stat-row"><span>HP:</span> <span>❤❤❤❤❤</span></div>
+            <p>DO THESE STATS LOOK CORRECT?</p>
+            <button onclick="nextScreen(3)" style="width: 100%;">CONFIRM & CONTINUE</button>
+        </div>
+
+        <div id="screen-3" class="hidden">
+            <h1>CHOOSE YOUR POWER-UP</h1>
+            <p>Yams is bringing you a gift. What do you choose?</p>
+            <div class="btn-grid">
+                <button onclick="nextScreen(4)">🍫 CHOCO</button>
+                <button onclick="nextScreen(4)">🌸 FLOWERS</button>
+                <button onclick="nextScreen(4)">💎 GEMS</button>
+                <button onclick="nextScreen(4)">🍕 PIZZA</button>
+            </div>
+        </div>
+
+        <div id="screen-4" class="hidden">
+            <h1>FINAL BOSS LEVEL</h1>
+            <p>Great choice! Now for the final quest of the season...</p>
+            <p style="color: #fff; font-size: 0.8rem;">Juri, will you be my Valentine?</p>
+            <div class="btn-grid" style="position: relative; height: 100px;">
+                <button id="yes-btn" onclick="nextScreen(5)">YES! (A)</button>
+                <button id="no-btn" onmouseover="moveNo()" onclick="moveNo()">NO (B)</button>
+            </div>
+        </div>
+
+        <div id="screen-5" class="hidden">
+            <h1 style="color: #00ffff;">QUEST COMPLETE!</h1>
+            <div style="font-size: 50px;">💖🍠💖</div>
+            <p>YOU SAID YES!</p>
+            <p>YOU'VE UNLOCKED THE "VALENTINE" TITLE FOR 2026!</p>
+            <p style="color: #ff00ff;">I LOVE YOU JURI!</p>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(num) {
+            // Hide all screens
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('screen-' + i).classList.add('hidden');
+            }
+            // Show requested screen
+            document.getElementById('screen-' + num).classList.remove('hidden');
+            
+            if(num === 5) {
+                spawnYams();
+            }
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            // Visual feedback that the game is "glitching" when she hits No
+            document.getElementById('game-box').style.borderColor = '#ff0000';
+            setTimeout(() => { document.getElementById('game-box').style.borderColor = '#00ffff'; }, 100);
+        }
+
+        function spawnYams() {
+            for(let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const yam = document.createElement('div');
+                    yam.className = 'yam-float';
+                    yam.innerHTML = '🍠';
+                    yam.style.left = Math.random() * 100 + 'vw';
+                    yam.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(yam);
+                }, i * 300);
+            }
+        }
+    </script>
+</body>
+</html>
